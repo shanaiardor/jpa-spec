@@ -14,7 +14,8 @@ but it still productive and easily understandable. Build on Spring Data JPA and 
 
 ### Features
 
-* Compatible with Spring Data JPA and JPA 2.1 interface.
+* Compatible with Spring Data JPA 3.x and Jakarta Persistence 3.1.
+* Requires **JDK 17** or later.
 * Equal/NotEqual/Like/NotLike/In/NotIn support multiple values, Equal/NotEqual support **Null** value.
 * Each specification support join query(left joiner).
 * Support custom specification.
@@ -26,20 +27,27 @@ but it still productive and easily understandable. Build on Spring Data JPA and 
 | English Version | Chinese Version |
 |-----------------|-----------------|
 | [Latest]        | [最新]          |
-| [3.2.5]         | [3.2.5_cn]      |
+| [4.0.0]         | [4.0.0_cn]      |
+| [3.2.4]         | [3.2.4_cn]      |
 | [3.2.1]         | [3.2.1_cn]      |
 | [3.1.0]         | [3.1.0_cn]      |
 | [3.0.0]         | [3.0.0_cn]      |
+
+### Requirements
+
+* JDK 17+
+* Spring Data JPA 3.x (Spring Boot 3.x)
+* Jakarta Persistence 3.1 (`jakarta.persistence.*`, not `javax.persistence.*`)
 
 ### Gradle
 
 ```groovy
 repositories {
-    jcenter()
+    mavenCentral()
 }
 
 dependencies {
-    implementation 'com.github.wenhao:jpa-spec:3.2.5'
+    implementation 'com.github.wenhao:jpa-spec:4.0.0'
 }
 ```
 
@@ -49,11 +57,13 @@ dependencies {
 <dependency>
     <groupId>com.github.wenhao</groupId>
     <artifactId>jpa-spec</artifactId>
-    <version>3.2.5</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
 ### Build
+
+Requires JDK 17 or later.
 
 ```
 ./gradlew clean build
@@ -85,7 +95,7 @@ public Page<Person> findAll(SearchRequest request) {
             .like("nickName", "%og%", "%me")
             .build();
 
-    return personRepository.findAll(specification, new PageRequest(0, 15));
+    return personRepository.findAll(specification, PageRequest.of(0, 15));
 }
 ```
 
@@ -379,13 +389,15 @@ Copyright © 2016-2019 Wen Hao
 Licensed under [MIT License]
 
 
-[Latest]: ./docs/3.2.5.md
-[3.2.5]: ./docs/3.2.5.md
+[Latest]: ./docs/4.0.0.md
+[4.0.0]: ./docs/4.0.0.md
+[3.2.4]: ./docs/3.2.4.md
 [3.2.1]: ./docs/3.2.1.md
 [3.1.0]: ./docs/3.1.0.md
 [3.0.0]: ./docs/3.0.0.md
-[最新]: ./docs/3.2.5_cn.md
-[3.2.5_cn]: ./docs/3.2.5_cn.md
+[最新]: ./docs/4.0.0_cn.md
+[4.0.0_cn]: ./docs/4.0.0_cn.md
+[3.2.4_cn]: ./docs/3.2.4_cn.md
 [3.2.1_cn]: ./docs/3.2.1_cn.md
 [3.1.0_cn]: ./docs/3.1.0_cn.md
 [3.0.0_cn]: ./docs/3.0.0_cn.md
